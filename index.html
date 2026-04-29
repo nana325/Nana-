@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ke Pantai Bareng Yuk!</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(to bottom,#8fd3ff,#ffffff);
+overflow:hidden;
+}
+
+/* Ombak animasi */
+body::before{
+content:"";
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+height:180px;
+background:linear-gradient(to top,#3ba8ff,#82d6ff);
+border-radius:50% 50% 0 0;
+animation:wave 4s infinite alternate;
+}
+
+@keyframes wave{
+from{
+transform:translateY(0px);
+}
+to{
+transform:translateY(20px);
+}
+}
+
+.container{
+background:white;
+width:90%;
+max-width:700px;
+padding:40px;
+border-radius:30px;
+box-shadow:0 10px 30px rgba(0,100,255,.2);
+text-align:center;
+position:relative;
+z-index:2;
+}
+
+h1{
+color:#0077ff;
+font-size:35px;
+margin-bottom:20px;
+}
+
+p{
+font-size:20px;
+color:#333;
+margin-bottom:30px;
+}
+
+/* stiker lucu */
+.stickers{
+font-size:60px;
+margin-bottom:20px;
+animation:float 2s infinite alternate;
+}
+
+@keyframes float{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-10px);
+}
+}
+
+.buttons{
+position:relative;
+height:180px;
+}
+
+button{
+padding:16px 35px;
+font-size:22px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+}
+
+#yesBtn{
+background:#009dff;
+color:white;
+margin-right:20px;
+box-shadow:0 6px 15px rgba(0,150,255,.4);
+}
+
+#yesBtn:hover{
+transform:scale(1.1);
+background:#007ce0;
+}
+
+#noBtn{
+background:white;
+border:3px solid #009dff;
+color:#009dff;
+position:absolute;
+left:55%;
+top:20px;
+}
+
+#message{
+display:none;
+margin-top:30px;
+font-size:28px;
+color:#0077ff;
+animation:pop .7s ease;
+}
+
+@keyframes pop{
+from{
+transform:scale(0);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.extra{
+margin-top:20px;
+font-size:45px;
+display:none;
+animation:float 2s infinite alternate;
+}
+
+/* bubble */
+.bubble{
+position:absolute;
+bottom:-100px;
+font-size:30px;
+animation:rise 10s linear infinite;
+opacity:.8;
+}
+
+@keyframes rise{
+from{
+transform:translateY(0);
+opacity:.8;
+}
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="stickers">
+🏖️ 🌊 🐚 ☀️
+</div>
+
+<h1>Mau Pergi ke Pantai Bareng Aku? 💙</h1>
+
+<p>Pilih jujur yaa 😆</p>
+
+<div class="buttons">
+<button id="yesBtn">Ya 💙</button>
+<button id="noBtn">Tidak 🙈</button>
+</div>
+
+<div id="message">
+Yayyy! Kita jadi ke pantai bareng! 🌊☀️
+</div>
+
+<div class="extra" id="extra">
+🐬🍉🏝️😎
+</div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+function moveButton(){
+let x=Math.random()*350;
+let y=Math.random()*100;
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("click",moveButton);
+
+yesBtn.addEventListener("click",function(){
+document.getElementById("message").style.display="block";
+document.getElementById("extra").style.display="block";
+document.querySelector(".buttons").style.display="none";
+});
+
+/* bubble emoji laut */
+function createBubble(){
+const bubble=document.createElement("div");
+bubble.classList.add("bubble");
+
+let icons=["🫧","🐠","🌊","🐚"];
+bubble.innerHTML=
+icons[Math.floor(Math.random()*icons.length)];
+
+bubble.style.left=Math.random()*100+"vw";
+bubble.style.fontSize=(25+Math.random()*30)+"px";
+
+document.body.appendChild(bubble);
+
+setTimeout(()=>{
+bubble.remove();
+},10000);
+}
+
+setInterval(createBubble,900);
+</script>
+
+</body>
+</html>
